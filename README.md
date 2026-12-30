@@ -1,18 +1,48 @@
-# Doomsday Protocol
+<div align="center">
 
-A 100% local Chrome/Brave/Edge (Manifest V3) extension that turns doomscrolling into a real-time **Integrity HUD**, **Time Debt receipt**, and **Doomsday lockdown overlay**. Zero cloud, zero tracking, zero copyrighted assets.
+<img src="assets/DOOM.webp" width="100%" alt="Doomsday Protocol Banner" />
 
-## Features
-- **Integrity Bar (HP):** Starts at 100% daily. Drains on distraction sites (`instagram.com`, `youtube.com/shorts`, `x.com`, `twitter.com`, `reddit.com`) and slowly recovers on safe tabs.
-- **Time Debt Receipt:** Tracks per-site breakdown and converts wasted minutes into real-world costs (DSA problems, Gym sessions, or Reading pages).
-- **Configurable Daily Limit:** Set your daily budget from 15m to 120m with synchronized Integrity and countdown math.
-- **Doomsday Lockdown Overlay:** Blocks distraction tabs when Integrity hits `0%` with a 5-minute cooldown timer and emergency override.
-- **Demo Controls:** Includes a **Test Lockdown** button and **Reset Today** button right inside the popup.
+# DOOMSDAY PROTOCOL
 
-## Installation (Load Unpacked)
-1. Clone or download this repository.
-2. Open `chrome://extensions/` (or `brave://extensions/` / `edge://extensions/`).
-3. Enable **Developer mode** (top right) -> click **Load unpacked** -> select the `doomsday-protocol/` folder.
+**Stop doomscrolling like your time actually matters.**  
+A local-only Manifest V3 Chrome / Brave / Edge extension that turns wasted attention into a live **Integrity HUD**, a **Time Debt Receipt**, and a **Doomsday Lockdown Overlay**.
 
-## License
-MIT
+<p>
+  <img src="https://img.shields.io/badge/Manifest-V3-00ff88?style=for-the-badge&labelColor=0a0c0b" />
+  <img src="https://img.shields.io/badge/Stack-Vanilla%20JS-00ff88?style=for-the-badge&labelColor=0a0c0b" />
+  <img src="https://img.shields.io/badge/Cloud-Zero%20%7C%20100%25%20Local-ff2e4c?style=for-the-badge&labelColor=0a0c0b" />
+  <img src="https://img.shields.io/badge/License-MIT-ffaa00?style=for-the-badge&labelColor=0a0c0b" />
+</p>
+
+</div>
+
+---
+
+## Why This Exists
+Most site blockers are boring checklists you ignore in 2 days. **Doomsday Protocol** gamifies your self-control with a cyberpunk-minimal HUD that makes every minute on `instagram.com`, `x.com`, `reddit.com`, or `youtube.com/shorts` visibly hurt.
+
+---
+
+## Core Arsenal
+
+| Module | What It Does |
+| :--- | :--- |
+| **Integrity Bar (HP)** | Starts at `100%` every day. Drains on distraction tabs, slowly regenerates on productive ones. Shifts **Emerald → Amber → Crimson** as you slip. |
+| **Time Debt Receipt** | Logs exact seconds wasted **per domain** and converts your debt into real-world losses: `DSA problems`, `Gym sessions`, or `Pages unread`. |
+| **Doomsday Lockdown** | Hit `0%` Integrity and the active distraction tab gets sealed behind a full-screen lockdown overlay with a 5-minute cooldown timer. |
+| **Configurable Budget** | Tune your daily limit (`15m` to `120m`) right inside the HUD—Integrity and countdown stay synced to a single source of truth. |
+| **Demo Controls** | Includes **Test Lockdown** and **Reset Today** buttons for instant previews and testing. |
+
+---
+
+## How It Works
+
+```text
+Active Tab  ──►  background.js (chrome.alarms)  ──►  Matches blocked list?
+                        │                                   │
+                        ▼                           Yes ◄───┴───► No
+               chrome.storage.local           Drain HP + Add       Slowly heal
+               (debtSeconds, per-site)         Time Debt           Integrity
+                        │
+                        ▼
+                 popup.html HUD  ◄──►  Integrity == 0%?  ──►  content.js Lockdown Overlay
