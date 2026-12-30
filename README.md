@@ -8,6 +8,9 @@
 A local-only Manifest V3 Chrome / Brave / Edge extension that turns wasted attention into a live **Integrity HUD**, a **Time Debt Receipt**, and a **Doomsday Lockdown Overlay**.
 
 <p>
+  <a href="https://github.com/ApexCoder-007/Doomsday-Protocol">
+    <img src="https://img.shields.io/badge/Source-GitHub-00ff88?style=for-the-badge&logo=github&logoColor=0a0c0b&labelColor=0a0c0b" />
+  </a>
   <img src="https://img.shields.io/badge/Manifest-V3-00ff88?style=for-the-badge&labelColor=0a0c0b" />
   <img src="https://img.shields.io/badge/Stack-Vanilla%20JS-00ff88?style=for-the-badge&labelColor=0a0c0b" />
   <img src="https://img.shields.io/badge/Cloud-Zero%20%7C%20100%25%20Local-ff2e4c?style=for-the-badge&labelColor=0a0c0b" />
