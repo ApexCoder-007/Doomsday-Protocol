@@ -10,10 +10,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Doomsday Protocol",
-    "default_icon": {
-      "128": "icon.svg"
-    }
+    "default_title": "Doomsday Protocol"
   },
   "content_scripts": [
     {
