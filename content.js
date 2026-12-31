@@ -1,15 +1,50 @@
+const DEFAULT_BLOCKED = [
+  "instagram.com",
+  "youtube.com/shorts",
+  "x.com",
+  "twitter.com",
+  "reddit.com"
+];
+
+async function checkAndLock() {
+  const data = await chrome.storage.local.get([
+    "integrity",
+    "blocked",
+    "debtSeconds",
+    "cooldownUntil"
+  ]);
+  const blocked = data.blocked?.length ? data.blocked : DEFAULT_BLOCKED;
+  const url = location.href.toLowerCase();
+  const isBlocked = blocked.some((d) => url.includes(d.toLowerCase()));
+
+  if (isBlocked && (data.integrity ?? 100) <= 0) {
+    const cooldown = data.cooldownUntil > Date.now()
+      ? data.cooldownUntil
+      : Date.now() + 5 * 60 * 1000;
+    showOverlay(cooldown, data.debtSeconds ?? 0);
+  }
+}
+
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg.type === "DOOMSDAY_LOCK") {
     showOverlay(msg.cooldownUntil, msg.debtSeconds);
   }
 });
 
+document.addEventListener("yt-navigate-finish", checkAndLock);
+window.addEventListener("popstate", checkAndLock);
+
+chrome.storage.onChanged.addListener((changes) => {
+  if (changes.integrity || changes.blocked) {
+    checkAndLock();
+  }
+});
+
 function showOverlay(cooldownUntil, debtSeconds) {
   if (document.getElementById("doomsday-lock-overlay")) return;
-  chrome.alarms.create("doomsdayTick", { periodInMinutes: 1 / 6 });
+  document.querySelectorAll("video").forEach((v) => v.pause());
 
-
-  const mins = Math.floor(debtSeconds / 60);
+  const mins = Math.floor((debtSeconds || 0) / 60);
   const overlay = document.createElement("div");
   overlay.id = "doomsday-lock-overlay";
   overlay.style.cssText = [
@@ -60,3 +95,5 @@ function showOverlay(cooldownUntil, debtSeconds) {
     overlay.remove();
   });
 }
+
+checkAndLock();
